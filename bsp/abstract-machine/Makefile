@@ -11,6 +11,8 @@ CFLAGS += -Wno-nonnull-compare
 # npc runs everything in place from PSRAM (linker-npc.ld); others load from FLASH to SDRAM
 ifneq ($(filter %-npc,$(ARCH)),)
 LDFLAGS += -T extra-npc.ld
+else ifeq ($(ARCH),native)
+LDFLAGS += -T extra-native.ld
 else
 LDFLAGS += -T extra.ld
 endif
